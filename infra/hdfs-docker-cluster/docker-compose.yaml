@@ -42,6 +42,20 @@ services:
     networks:
       - hdfs_network_bridge
 
+  jupyter:
+    image: quay.io/jupyter/pyspark-notebook
+    ports:
+      - 8888:8888
+    volumes:
+      - ../../notebooks:/home/jovyan/work
+      - ../../data:/home/jovyan/data
+    networks:
+      - hdfs_network_bridge
+
+volumes:
+  notebooks:
+  data:
+
 networks:
   hdfs_network_bridge:
     driver: bridge
