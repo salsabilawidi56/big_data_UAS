@@ -42,6 +42,29 @@ services:
     networks:
       - hdfs_network_bridge
 
+  # spark-master:
+  #   image: apache/spark:4.0.1-scala2.13-java17-python3-ubuntu
+  #   container_name: spark-master
+  #   ports:
+  #     - "8080:8080"
+  #     - "7077:7077"
+  #   networks:
+  #     - hdfs_network_bridge
+  #   volumes:
+  #     - ./spark-logs:/opt/spark-logs
+  #     - ../../app:/opt/app
+  # spark-worker:
+  #   image: apache/spark:4.0.1-scala2.13-java17-python3-ubuntu
+  #   container_name: spark-worker
+  #   depends_on:
+  #     - spark-master
+  #   ports:
+  #     - "8081:8081"
+  #   environment:
+  #     - "SPARK_MASTER=spark://spark-master:7077"
+  #   networks:
+  #     - hdfs_network_bridge
+
   jupyter:
     image: quay.io/jupyter/pyspark-notebook
     ports:

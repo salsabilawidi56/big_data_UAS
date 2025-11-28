@@ -1,9 +1,14 @@
 from pyspark.sql import SparkSession
 
-spark = SparkSession.builder.appName("JobCount").getOrCreate()
+# Create Spark Session
+spark = SparkSession.builder \
+    .appName("Read HDFS Example") \
+    .master("local[*]") \
+    .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:9000") \
+    .getOrCreate()
 
-df = spark.read.csv("hdfs:///linkedin-data/linkedin_job_postings.csv", header=True)
+df = spark.read.csv("/linkedin-data/linkedin_job_postings.csv", header=True)
 
-result = df.groupBy("job_location").count()
+df.show(5)
 
-result.write.mode("overwrite").parquet("hdfs:///output/job_location_count")
+df.printSchema()
