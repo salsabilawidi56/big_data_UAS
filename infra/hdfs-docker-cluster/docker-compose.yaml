@@ -67,6 +67,7 @@ services:
 
   jupyter:
     image: quay.io/jupyter/pyspark-notebook
+    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
     ports:
       - 8888:8888
     volumes:
